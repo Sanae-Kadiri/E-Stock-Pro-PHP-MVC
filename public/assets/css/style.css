@@ -1,0 +1,102 @@
+:root {
+    --principale: #2b5cab;
+    --fond: #f3f5f9;
+    --texte: #1f2937;
+    --bord: #d9dee8;
+    --danger: #b3261e;
+    --danger-fond: #fdecea;
+    --alerte-bord: #e8710a;
+    --ok: #1b7a3d;
+    --ok-fond: #e6f4ea;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+}
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+a { color: var(--principale); }
+
+/* Barre de navigation */
+.barre {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+    padding: .75rem 1.5rem; background: var(--principale); color: #fff;
+}
+.barre a { color: #fff; text-decoration: none; }
+.logo { font-weight: 700; font-size: 1.2rem; }
+.menu { display: flex; gap: 1rem; flex: 1; }
+.menu a:hover { text-decoration: underline; }
+.utilisateur { display: flex; align-items: center; gap: .6rem; }
+.badge {
+    background: rgba(255,255,255,.2); border-radius: 999px;
+    padding: .1rem .6rem; font-size: .75rem; font-weight: 600;
+}
+.contenu { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
+.pied { text-align: center; padding: 1rem; color: #6b7280; }
+
+/* Boutons */
+.btn {
+    display: inline-block; padding: .45rem .9rem; border: 1px solid var(--bord);
+    border-radius: .5rem; background: #fff; color: var(--texte);
+    font: inherit; cursor: pointer; text-decoration: none;
+}
+.btn:hover { filter: brightness(.96); }
+.btn-principal { background: var(--principale); border-color: var(--principale); color: #fff; }
+.btn-export { margin-left: auto; border-color: var(--ok); color: var(--ok); }
+.btn-danger { color: var(--danger); border-color: var(--danger); }
+.btn-mini { padding: .2rem .6rem; font-size: .85rem; }
+.btn-lien { background: transparent; border: 0; color: #fff; text-decoration: underline; padding: 0; }
+form.inline { display: inline; margin: 0; }
+
+/* Messages */
+.alerte { padding: .7rem 1rem; border-radius: .5rem; margin-bottom: 1rem; }
+.alerte-succes { background: var(--ok-fond); color: var(--ok); }
+.alerte-erreur { background: var(--danger-fond); color: var(--danger); }
+
+/* Cartes KPI */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.kpi {
+    background: #fff; border: 1px solid var(--bord); border-radius: .75rem;
+    padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .3rem;
+}
+.kpi-titre { color: #6b7280; font-size: .85rem; }
+.kpi-valeur { font-size: 1.6rem; }
+.kpi-alerte { border-color: var(--alerte-bord); background: #fff4e5; }
+.kpi-alerte .kpi-valeur { color: var(--alerte-bord); }
+
+/* Recherche et filtres */
+.filtres { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1rem; }
+.filtres input[type="search"], .filtres select {
+    padding: .45rem .7rem; border: 1px solid var(--bord); border-radius: .5rem; font: inherit; background: #fff;
+}
+.filtres input[type="search"] { min-width: 240px; }
+
+/* Tableau */
+.tableau-conteneur { overflow-x: auto; background: #fff; border: 1px solid var(--bord); border-radius: .75rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--bord); white-space: nowrap; }
+th { background: #eef1f7; font-size: .85rem; }
+th.num, td.num { text-align: right; }
+tbody tr:last-child td { border-bottom: 0; }
+.ligne-alerte td { background: var(--danger-fond); }
+.ligne-alerte td:first-child { border-left: 4px solid var(--alerte-bord); }
+.ajuster, .actions { display: flex; gap: .3rem; align-items: center; }
+.etiquette { padding: .15rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+.etiquette-ok { background: var(--ok-fond); color: var(--ok); }
+.etiquette-alerte { background: var(--danger); color: #fff; }
+
+/* Formulaires */
+.formulaire, .carte {
+    background: #fff; border: 1px solid var(--bord); border-radius: .75rem;
+    padding: 1.5rem; max-width: 520px;
+}
+.carte-login { margin: 2rem auto; }
+label { display: block; margin-bottom: 1rem; font-weight: 600; font-size: .9rem; }
+label input, label select {
+    display: block; width: 100%; margin-top: .3rem; padding: .55rem .7rem;
+    border: 1px solid var(--bord); border-radius: .5rem; font: inherit; background: #fff;
+}
+label input:focus, label select:focus { outline: 2px solid rgba(43, 92, 171, .35); border-color: var(--principale); }
+.boutons { display: flex; gap: .6rem; }
